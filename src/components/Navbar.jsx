@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import {
   Search,
   Heart,
@@ -11,6 +11,19 @@ import { useState } from "react"
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [searchTerm, setSearchTerm] = useState("")
+
+  const navigate = useNavigate()
+
+  const handleSearch = (e) => {
+    e.preventDefault()
+
+    if (searchTerm.trim()) {
+      navigate(`/search?q=${encodeURIComponent(searchTerm.trim())}`)
+      setSearchTerm("")
+      setMenuOpen(false)
+    }
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b bg-white">
@@ -47,11 +60,25 @@ function Navbar() {
           </Link>
         </div>
 
-        {/* Desktop Icons */}
+        {/* Desktop Search + Icons */}
         <div className="hidden items-center gap-5 md:flex">
-          <Link to="/search">
-            <Search size={20} />
-          </Link>
+
+          <form
+            onSubmit={handleSearch}
+            className="flex items-center border-b border-gray-300"
+          >
+            <input
+              type="text"
+              placeholder="Search products..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-32 px-1 py-1 text-sm outline-none lg:w-40"
+            />
+
+            <button type="submit" aria-label="Search">
+              <Search size={19} />
+            </button>
+          </form>
 
           <Link to="/login">
             <User size={20} />
@@ -80,45 +107,46 @@ function Navbar() {
       {menuOpen && (
         <div className="border-t bg-white px-4 py-5 md:hidden">
           <div className="flex flex-col gap-5">
-            <Link
-              to="/"
-              onClick={() => setMenuOpen(false)}
-            >
+
+            <Link to="/" onClick={() => setMenuOpen(false)}>
               Home
             </Link>
 
-            <Link
-              to="/shop"
-              onClick={() => setMenuOpen(false)}
-            >
+            <Link to="/shop" onClick={() => setMenuOpen(false)}>
               Shop
             </Link>
 
-            <Link
-              to="/category/men"
-              onClick={() => setMenuOpen(false)}
-            >
+            <Link to="/category/men" onClick={() => setMenuOpen(false)}>
               Men
             </Link>
 
-            <Link
-              to="/category/women"
-              onClick={() => setMenuOpen(false)}
-            >
+            <Link to="/category/women" onClick={() => setMenuOpen(false)}>
               Women
             </Link>
 
-            <Link
-              to="/category/shoes"
-              onClick={() => setMenuOpen(false)}
-            >
+            <Link to="/category/shoes" onClick={() => setMenuOpen(false)}>
               Shoes
             </Link>
 
-            <div className="flex gap-5 border-t pt-5">
-              <Link to="/search">
+            {/* Mobile Search */}
+            <form
+              onSubmit={handleSearch}
+              className="flex items-center border-b border-gray-300 py-2"
+            >
+              <input
+                type="text"
+                placeholder="Search products..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="flex-1 outline-none"
+              />
+
+              <button type="submit" aria-label="Search">
                 <Search size={20} />
-              </Link>
+              </button>
+            </form>
+
+            <div className="flex gap-5 border-t pt-5">
 
               <Link to="/login">
                 <User size={20} />
@@ -131,6 +159,7 @@ function Navbar() {
               <Link to="/cart">
                 <ShoppingBag size={20} />
               </Link>
+
             </div>
           </div>
         </div>
