@@ -2,7 +2,8 @@ import { useState } from "react"
 import { useParams, Link } from "react-router-dom"
 import { Heart, Minus, Plus, Star } from "lucide-react"
 import products from "../data/products"
-import Button from "../components/Button"
+import Button from "../components/ui/Button"
+import ProductCard from "../components/ui/ProductCard"
 
 function ProductDetails() {
   const { id } = useParams()
@@ -47,18 +48,94 @@ function ProductDetails() {
     )
   }
 
+  // Add product to cart
+  const handleAddToCart = () => {
+    const existingCart =
+      JSON.parse(localStorage.getItem("cart")) || []
+
+    const existingItem = existingCart.find(
+      (item) =>
+        item.id === product.id &&
+        item.selectedSize === selectedSize
+    )
+
+    if (existingItem) {
+      existingItem.quantity += quantity
+    } else {
+      existingCart.push({
+        ...product,
+        quantity,
+        selectedSize,
+      })
+    }
+
+    localStorage.setItem(
+      "cart",
+      JSON.stringify(existingCart)
+    )
+
+    alert("Product added to cart!")
+  }
+
+  // Add or remove product from wishlist
+  const handleWishlist = () => {
+    const existingWishlist =
+      JSON.parse(localStorage.getItem("wishlist")) || []
+
+    const alreadyExists = existingWishlist.some(
+      (item) => item.id === product.id
+    )
+
+    if (alreadyExists) {
+      const updatedWishlist = existingWishlist.filter(
+        (item) => item.id !== product.id
+      )
+
+      localStorage.setItem(
+        "wishlist",
+        JSON.stringify(updatedWishlist)
+      )
+
+      alert("Removed from wishlist!")
+    } else {
+      existingWishlist.push(product)
+
+      localStorage.setItem(
+        "wishlist",
+        JSON.stringify(existingWishlist)
+      )
+
+      alert("Added to wishlist!")
+    }
+  }
+
+  // Related products
+  const relatedProducts = products
+    .filter(
+      (item) =>
+        item.category === product.category &&
+        item.id !== product.id
+    )
+    .slice(0, 4)
+
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 lg:px-8">
 
       {/* Breadcrumb */}
       <div className="mb-8 text-sm text-gray-500">
-        <Link to="/" className="hover:text-black">
+        <Link
+          to="/"
+          className="hover:text-black"
+        >
           Home
         </Link>
 
         <span className="mx-2">/</span>
 
-        <Link to="/shop" className="hover:text-black">
+        <Link
+          to="/shop"
+          className="hover:text-black"
+        >
           Shop
         </Link>
 
@@ -73,18 +150,20 @@ function ProductDetails() {
       <div className="grid gap-10 lg:grid-cols-2">
 
         {/* Product Image */}
-        <div className="relative overflow-hidden bg-gray-100">
-          <img
-            src={product.image}
-            alt={product.name}
-            className="aspect-[4/5] w-full object-cover"
-          />
+        <div className="flex justify-center">
+          <div className="relative w-full max-w-md overflow-hidden">
+            <img
+              src={product.image}
+              alt={product.name}
+              className="h-auto max-h-[500px] w-full object-contain"
+            />
 
-          {product.discount && (
-            <span className="absolute left-4 top-4 bg-black px-3 py-2 text-xs font-semibold text-white">
-              -{product.discount}%
-            </span>
-          )}
+            {product.discount && (
+              <span className="absolute left-4 top-4 bg-black px-3 py-2 text-xs font-semibold text-white">
+                -{product.discount}%
+              </span>
+            )}
+          </div>
         </div>
 
         {/* Product Information */}
@@ -94,7 +173,7 @@ function ProductDetails() {
             {product.category}
           </p>
 
-          <h1 className="mt-3 text-4xl font-bold md:text-5xl">
+          <h1 className="mt-3 text-3xl font-bold md:text-4xl">
             {product.name}
           </h1>
 
@@ -118,12 +197,12 @@ function ProductDetails() {
           {/* Price */}
           <div className="mt-6 flex items-center gap-3">
             <span className="text-2xl font-bold">
-              ${product.price}
+              Rs. {product.price}
             </span>
 
             {product.originalPrice && (
               <span className="text-lg text-gray-400 line-through">
-                ${product.originalPrice}
+                Rs. {product.originalPrice}
               </span>
             )}
           </div>
@@ -195,11 +274,15 @@ function ProductDetails() {
 
           {/* Actions */}
           <div className="mt-8 flex gap-3">
-            <Button className="flex-1">
+            <Button
+              className="flex-1"
+              onClick={handleAddToCart}
+            >
               Add to Cart
             </Button>
 
             <button
+              onClick={handleWishlist}
               className="border border-gray-300 p-4 transition hover:border-black"
               aria-label="Add to wishlist"
             >
@@ -232,6 +315,33 @@ function ProductDetails() {
 
         </div>
       </div>
+
+      {/* Related Products */}
+      {relatedProducts.length > 0 && (
+        <section className="mt-20 border-t pt-12">
+
+          <div className="mb-8">
+            <p className="text-sm uppercase tracking-widest text-gray-500">
+              You May Also Like
+            </p>
+
+            <h2 className="mt-2 text-3xl font-bold">
+              Related Products
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
+            {relatedProducts.map((relatedProduct) => (
+              <ProductCard
+                key={relatedProduct.id}
+                product={relatedProduct}
+              />
+            ))}
+          </div>
+
+        </section>
+      )}
+
     </main>
   )
 }

@@ -47,15 +47,24 @@ function Navbar() {
             Shop
           </Link>
 
-          <Link to="/category/men" className="text-sm font-medium hover:text-gray-500">
+          <Link
+            to="/category/men"
+            className="text-sm font-medium hover:text-gray-500"
+          >
             Men
           </Link>
 
-          <Link to="/category/women" className="text-sm font-medium hover:text-gray-500">
+          <Link
+            to="/category/women"
+            className="text-sm font-medium hover:text-gray-500"
+          >
             Women
           </Link>
 
-          <Link to="/category/shoes" className="text-sm font-medium hover:text-gray-500">
+          <Link
+            to="/category/shoes"
+            className="text-sm font-medium hover:text-gray-500"
+          >
             Shoes
           </Link>
         </div>
@@ -80,15 +89,30 @@ function Navbar() {
             </button>
           </form>
 
-          <Link to="/login">
+          {/* Account */}
+          <Link
+            to="/login"
+            aria-label="Account"
+            className="transition hover:text-gray-500"
+          >
             <User size={20} />
           </Link>
 
-          <Link to="/wishlist">
+          {/* Wishlist */}
+          <Link
+            to="/wishlist"
+            aria-label="Wishlist"
+            className="transition hover:text-gray-500"
+          >
             <Heart size={20} />
           </Link>
 
-          <Link to="/cart">
+          {/* Cart */}
+          <Link
+            to="/cart"
+            aria-label="Shopping cart"
+            className="transition hover:text-gray-500"
+          >
             <ShoppingBag size={20} />
           </Link>
         </div>
@@ -116,15 +140,24 @@ function Navbar() {
               Shop
             </Link>
 
-            <Link to="/category/men" onClick={() => setMenuOpen(false)}>
+            <Link
+              to="/category/men"
+              onClick={() => setMenuOpen(false)}
+            >
               Men
             </Link>
 
-            <Link to="/category/women" onClick={() => setMenuOpen(false)}>
+            <Link
+              to="/category/women"
+              onClick={() => setMenuOpen(false)}
+            >
               Women
             </Link>
 
-            <Link to="/category/shoes" onClick={() => setMenuOpen(false)}>
+            <Link
+              to="/category/shoes"
+              onClick={() => setMenuOpen(false)}
+            >
               Shoes
             </Link>
 
@@ -146,17 +179,30 @@ function Navbar() {
               </button>
             </form>
 
+            {/* Mobile Icons */}
             <div className="flex gap-5 border-t pt-5">
 
-              <Link to="/login">
+              <Link
+                to="/login"
+                aria-label="Account"
+                onClick={() => setMenuOpen(false)}
+              >
                 <User size={20} />
               </Link>
 
-              <Link to="/wishlist">
+              <Link
+                to="/wishlist"
+                aria-label="Wishlist"
+                onClick={() => setMenuOpen(false)}
+              >
                 <Heart size={20} />
               </Link>
 
-              <Link to="/cart">
+              <Link
+                to="/cart"
+                aria-label="Shopping cart"
+                onClick={() => setMenuOpen(false)}
+              >
                 <ShoppingBag size={20} />
               </Link>
 

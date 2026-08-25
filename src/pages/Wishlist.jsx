@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 import { Trash2 } from "lucide-react"
 import { useState } from "react"
-import ProductCard from "../components/ProductCard"
+import ProductCard from "../components/ui/ProductCard"
 
 function Wishlist() {
   const [wishlist, setWishlist] = useState(

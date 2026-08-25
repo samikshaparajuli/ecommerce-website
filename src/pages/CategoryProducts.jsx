@@ -1,7 +1,7 @@
 import { useParams, Link } from "react-router-dom"
 import products from "../data/products"
-import ProductCard from "../components/ProductCard"
-import SectionHeading from "../components/SectionHeading"
+import ProductCard from "../components/ui/ProductCard"
+import SectionHeading from "../components/ui/SectionHeading"
 
 function CategoryProducts() {
   const { categoryName } = useParams()

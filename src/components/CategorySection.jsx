@@ -1,5 +1,5 @@
-import SectionHeading from "./SectionHeading"
-import CategoryCard from "./CategoryCard"
+import SectionHeading from "./ui/SectionHeading"
+import CategoryCard from "./ui/CategoryCard"
 import categories from "../data/categories"
 
 function CategorySection() {

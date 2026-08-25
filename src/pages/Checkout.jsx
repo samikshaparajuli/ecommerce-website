@@ -36,15 +36,28 @@ function Checkout() {
       return
     }
 
-    localStorage.setItem(
-      "lastOrder",
-      JSON.stringify({
-        customer: formData,
-        items: cart,
-        total: subtotal,
-      })
-    )
+    const order = {
+      id: `ORD-${Date.now()}`,
+      customer: formData,
+      items: cart,
+      total: subtotal,
+      status: "Confirmed",
+    }
+      const existingOrders =
+  JSON.parse(localStorage.getItem("orders")) || []
 
+existingOrders.push(order)
+console.log("ORDER SAVED:", existingOrders)
+
+localStorage.setItem(
+  "orders",
+  JSON.stringify(existingOrders)
+)
+
+localStorage.setItem(
+  "lastOrder",
+  JSON.stringify(order)
+)
     localStorage.removeItem("cart")
 
     navigate("/order-confirmation")

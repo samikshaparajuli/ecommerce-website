@@ -1,6 +1,6 @@
 import products from "../data/products"
-import ProductCard from "./ProductCard"
-import SectionHeading from "./SectionHeading"
+import ProductCard from "./ui/ProductCard"
+import SectionHeading from "./ui/SectionHeading"
 
 function TrendingProducts() {
   const trendingProducts = products.slice(0, 4)
