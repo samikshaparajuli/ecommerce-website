@@ -71,7 +71,7 @@ function OrderConfirmation() {
               </div>
 
               <p className="font-semibold">
-                ${(item.price * item.quantity).toFixed(2)}
+                Rs. {(item.price * item.quantity).toFixed(2)}
               </p>
             </div>
           ))}
@@ -81,7 +81,7 @@ function OrderConfirmation() {
           <span>Total</span>
 
           <span>
-            ${order.total.toFixed(2)}
+            Rs. {Number(order.total || 0).toFixed(2)}
           </span>
         </div>
       </div>

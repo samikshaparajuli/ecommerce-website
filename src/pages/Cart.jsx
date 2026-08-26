@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
-import { Minus, Plus, Trash2 } from "lucide-react"
+import CartItem from "../components/ui/CartItem"
 
 function Cart() {
   const [cart, setCart] = useState(
@@ -9,13 +9,19 @@ function Cart() {
 
   const updateCart = (updatedCart) => {
     setCart(updatedCart)
-    localStorage.setItem("cart", JSON.stringify(updatedCart))
+    localStorage.setItem(
+      "cart",
+      JSON.stringify(updatedCart)
+    )
   }
 
   const increaseQuantity = (id) => {
     const updatedCart = cart.map((item) =>
       item.id === id
-        ? { ...item, quantity: item.quantity + 1 }
+        ? {
+            ...item,
+            quantity: item.quantity + 1,
+          }
         : item
     )
 
@@ -26,7 +32,10 @@ function Cart() {
     const updatedCart = cart
       .map((item) =>
         item.id === id
-          ? { ...item, quantity: item.quantity - 1 }
+          ? {
+              ...item,
+              quantity: item.quantity - 1,
+            }
           : item
       )
       .filter((item) => item.quantity > 0)
@@ -35,13 +44,16 @@ function Cart() {
   }
 
   const removeItem = (id) => {
-    const updatedCart = cart.filter((item) => item.id !== id)
+    const updatedCart = cart.filter(
+      (item) => item.id !== id
+    )
 
     updateCart(updatedCart)
   }
 
   const subtotal = cart.reduce(
-    (total, item) => total + item.price * item.quantity,
+    (total, item) =>
+      total + item.price * item.quantity,
     0
   )
 
@@ -64,7 +76,8 @@ function Cart() {
           </h2>
 
           <p className="mt-2 text-sm text-gray-500">
-            Looks like you haven't added anything to your cart yet.
+            Looks like you haven't added anything
+            to your cart yet.
           </p>
 
           <Link
@@ -76,74 +89,17 @@ function Cart() {
         </div>
       ) : (
         <div className="grid gap-10 lg:grid-cols-[1fr_350px]">
-          
+
           {/* Cart Items */}
           <div className="space-y-6">
             {cart.map((item) => (
-              <div
+              <CartItem
                 key={item.id}
-                className="flex gap-4 border-b pb-6"
-              >
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="h-32 w-24 object-cover"
-                />
-
-                <div className="flex flex-1 flex-col justify-between">
-                  <div>
-                    <p className="text-xs uppercase tracking-wider text-gray-500">
-                      {item.category}
-                    </p>
-
-                    <h2 className="mt-1 font-semibold">
-                      {item.name}
-                    </h2>
-
-                    <p className="mt-2 font-medium">
-                      ${item.price}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 flex items-center justify-between">
-                    {/* Quantity */}
-                    <div className="flex items-center border border-gray-300">
-                      <button
-                        onClick={() =>
-                          decreaseQuantity(item.id)
-                        }
-                        className="p-2 hover:bg-gray-100"
-                        aria-label="Decrease quantity"
-                      >
-                        <Minus size={16} />
-                      </button>
-
-                      <span className="px-4 text-sm">
-                        {item.quantity}
-                      </span>
-
-                      <button
-                        onClick={() =>
-                          increaseQuantity(item.id)
-                        }
-                        className="p-2 hover:bg-gray-100"
-                        aria-label="Increase quantity"
-                      >
-                        <Plus size={16} />
-                      </button>
-                    </div>
-
-                    {/* Remove */}
-                    <button
-                      onClick={() => removeItem(item.id)}
-                      className="flex items-center gap-1 text-sm text-gray-500 hover:text-black"
-                    >
-                      <Trash2 size={16} />
-                      Remove
-                    </button>
-                  </div>
-                </div>
-              </div>
+                item={item}
+                onIncrease={increaseQuantity}
+                onDecrease={decreaseQuantity}
+                onRemove={removeItem}
+              />
             ))}
           </div>
 
@@ -159,7 +115,7 @@ function Cart() {
               </span>
 
               <span className="font-semibold">
-                ${subtotal.toFixed(2)}
+                Rs. {subtotal.toFixed(2)}
               </span>
             </div>
 
@@ -181,7 +137,7 @@ function Cart() {
               </span>
 
               <span className="text-xl font-bold">
-                ${subtotal.toFixed(2)}
+                Rs. {subtotal.toFixed(2)}
               </span>
             </div>
 

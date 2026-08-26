@@ -44,7 +44,8 @@ function Shop() {
   }
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-12 lg:px-8">
+    <main className="mx-auto max-w-7xl bg-white px-4 py-12 text-black dark:bg-gray-950 dark:text-white lg:px-8">
+
       <SectionHeading
         eyebrow="Collection"
         title="Shop All Products"
@@ -52,7 +53,7 @@ function Shop() {
       />
 
       {/* Filters and Sorting */}
-      <div className="mb-10 flex flex-col gap-5 border-y border-gray-200 py-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+      <div className="mb-10 flex flex-col gap-5 border-y border-gray-200 py-5 dark:border-gray-700 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
 
         {/* Category */}
         <div className="flex items-center gap-3">
@@ -67,12 +68,13 @@ function Shop() {
             id="category"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="border border-gray-300 bg-white px-4 py-2 text-sm outline-none transition focus:border-black"
+            className="border border-gray-300 bg-white px-4 py-2 text-sm text-black outline-none transition focus:border-black dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:border-white"
           >
             {categories.map((item) => (
               <option
                 key={item}
                 value={item}
+                className="bg-white text-black dark:bg-gray-800 dark:text-white"
               >
                 {item}
               </option>
@@ -93,21 +95,33 @@ function Shop() {
             id="price"
             value={priceRange}
             onChange={(e) => setPriceRange(e.target.value)}
-            className="border border-gray-300 bg-white px-4 py-2 text-sm outline-none transition focus:border-black"
+            className="border border-gray-300 bg-white px-4 py-2 text-sm text-black outline-none transition focus:border-black dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:border-white"
           >
-            <option value="All">
+            <option
+              value="All"
+              className="bg-white text-black dark:bg-gray-800 dark:text-white"
+            >
               All Prices
             </option>
 
-            <option value="under-40">
+            <option
+              value="under-40"
+              className="bg-white text-black dark:bg-gray-800 dark:text-white"
+            >
               Under Rs. 40
             </option>
 
-            <option value="40-59">
+            <option
+              value="40-59"
+              className="bg-white text-black dark:bg-gray-800 dark:text-white"
+            >
               Rs. 40 - Rs. 59
             </option>
 
-            <option value="60-79">
+            <option
+              value="60-79"
+              className="bg-white text-black dark:bg-gray-800 dark:text-white"
+            >
               Rs. 60 - Rs. 79
             </option>
           </select>
@@ -126,17 +140,26 @@ function Shop() {
             id="sort"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="border border-gray-300 bg-white px-4 py-2 text-sm outline-none transition focus:border-black"
+            className="border border-gray-300 bg-white px-4 py-2 text-sm text-black outline-none transition focus:border-black dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:border-white"
           >
-            <option value="default">
+            <option
+              value="default"
+              className="bg-white text-black dark:bg-gray-800 dark:text-white"
+            >
               Default
             </option>
 
-            <option value="low-high">
+            <option
+              value="low-high"
+              className="bg-white text-black dark:bg-gray-800 dark:text-white"
+            >
               Price: Low to High
             </option>
 
-            <option value="high-low">
+            <option
+              value="high-low"
+              className="bg-white text-black dark:bg-gray-800 dark:text-white"
+            >
               Price: High to Low
             </option>
           </select>
@@ -159,7 +182,7 @@ function Shop() {
             No products found
           </h3>
 
-          <p className="mt-2 text-gray-500">
+          <p className="mt-2 text-gray-500 dark:text-gray-400">
             Try changing your filters.
           </p>
         </div>

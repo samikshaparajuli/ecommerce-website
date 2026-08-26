@@ -6,7 +6,7 @@ function TrendingProducts() {
   const trendingProducts = products.slice(0, 4)
 
   return (
-    <section className="bg-gray-50 px-4 py-20 lg:px-8">
+    <section className="bg-gray-50 px-4 py-20 text-black dark:bg-gray-950 dark:text-white lg:px-8">
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="Popular Now"

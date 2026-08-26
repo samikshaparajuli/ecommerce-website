@@ -17,16 +17,37 @@ function Checkout() {
     payment: "Cash on Delivery",
   })
 
+  // Coupon
+  const [couponCode, setCouponCode] = useState("")
+  const [discount, setDiscount] = useState(0)
+  const [couponMessage, setCouponMessage] = useState("")
+
   const subtotal = cart.reduce(
     (total, item) => total + item.price * item.quantity,
     0
   )
+
+  const discountAmount = subtotal * (discount / 100)
+  const total = subtotal - discountAmount
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     })
+  }
+
+  // Apply coupon
+  const handleCoupon = () => {
+    const code = couponCode.trim().toUpperCase()
+
+    if (code === "NOVA10") {
+      setDiscount(10)
+      setCouponMessage("Coupon applied! You saved 10%.")
+    } else {
+      setDiscount(0)
+      setCouponMessage("Invalid coupon code.")
+    }
   }
 
   const handleSubmit = (e) => {
@@ -40,24 +61,28 @@ function Checkout() {
       id: `ORD-${Date.now()}`,
       customer: formData,
       items: cart,
-      total: subtotal,
+      subtotal: subtotal,
+      discount: discountAmount,
+      coupon: discount > 0 ? couponCode.toUpperCase() : null,
+      total: total,
       status: "Confirmed",
     }
-      const existingOrders =
-  JSON.parse(localStorage.getItem("orders")) || []
 
-existingOrders.push(order)
-console.log("ORDER SAVED:", existingOrders)
+    const existingOrders =
+      JSON.parse(localStorage.getItem("orders")) || []
 
-localStorage.setItem(
-  "orders",
-  JSON.stringify(existingOrders)
-)
+    existingOrders.push(order)
 
-localStorage.setItem(
-  "lastOrder",
-  JSON.stringify(order)
-)
+    localStorage.setItem(
+      "orders",
+      JSON.stringify(existingOrders)
+    )
+
+    localStorage.setItem(
+      "lastOrder",
+      JSON.stringify(order)
+    )
+
     localStorage.removeItem("cart")
 
     navigate("/order-confirmation")
@@ -283,25 +308,81 @@ localStorage.setItem(
                   </p>
 
                   <p className="mt-1 text-sm font-semibold">
-                    ${(item.price * item.quantity).toFixed(2)}
+                    Rs. {(item.price * item.quantity).toFixed(2)}
                   </p>
                 </div>
               </div>
             ))}
           </div>
 
+          {/* Coupon */}
+          <div className="my-6 border-t pt-6">
+            <h3 className="text-sm font-semibold">
+              Have a coupon?
+            </h3>
+
+            <div className="mt-3 flex gap-2">
+              <input
+                type="text"
+                value={couponCode}
+                onChange={(e) => setCouponCode(e.target.value)}
+                placeholder="Enter coupon code"
+                className="min-w-0 flex-1 border border-gray-300 px-3 py-2 text-sm uppercase outline-none focus:border-black"
+              />
+
+              <button
+                type="button"
+                onClick={handleCoupon}
+                className="bg-black px-4 py-2 text-sm font-semibold text-white transition hover:bg-gray-800"
+              >
+                Apply
+              </button>
+            </div>
+
+            {couponMessage && (
+              <p
+                className={`mt-2 text-xs ${
+                  discount > 0
+                    ? "text-green-600"
+                    : "text-red-500"
+                }`}
+              >
+                {couponMessage}
+              </p>
+            )}
+
+            <p className="mt-2 text-xs text-gray-400">
+              Try code: NOVA10
+            </p>
+          </div>
+
           <div className="my-6 border-t" />
 
+          {/* Subtotal */}
           <div className="flex justify-between text-sm">
             <span className="text-gray-500">
               Subtotal
             </span>
 
             <span>
-              ${subtotal.toFixed(2)}
+              Rs. {subtotal.toFixed(2)}
             </span>
           </div>
 
+          {/* Discount */}
+          {discount > 0 && (
+            <div className="mt-3 flex justify-between text-sm">
+              <span className="text-gray-500">
+                Discount ({discount}%)
+              </span>
+
+              <span className="text-green-600">
+                - Rs. {discountAmount.toFixed(2)}
+              </span>
+            </div>
+          )}
+
+          {/* Shipping */}
           <div className="mt-3 flex justify-between text-sm">
             <span className="text-gray-500">
               Shipping
@@ -314,13 +395,14 @@ localStorage.setItem(
 
           <div className="my-6 border-t" />
 
+          {/* Total */}
           <div className="flex justify-between">
             <span className="font-semibold">
               Total
             </span>
 
             <span className="text-xl font-bold">
-              ${subtotal.toFixed(2)}
+              Rs. {total.toFixed(2)}
             </span>
           </div>
         </aside>

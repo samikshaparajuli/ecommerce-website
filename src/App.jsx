@@ -16,6 +16,7 @@ import MainLayout from "./Layout/MainLayout"
 import Orders from "./pages/Orders"
 import ScrollToTop from "./components/ScrollToTop"
 import NotFound from "./pages/NotFound"
+import Compare from "./pages/Compare"
 
 function App() {
   return (
@@ -45,6 +46,7 @@ function App() {
          <Route path="/orders" element={<ProtectedRoute> <Orders />
           </ProtectedRoute>} />
           <Route path="*" element={<NotFound />} />
+          <Route path="/compare" element={<Compare />} />
           
         </Routes>
       </MainLayout>

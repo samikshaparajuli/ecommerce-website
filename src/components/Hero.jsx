@@ -2,8 +2,9 @@ import Button from "./ui/Button"
 
 function Hero() {
   return (
-    <section className="flex min-h-[70vh] items-center bg-gray-100 px-6">
+    <section className="flex min-h-[70vh] items-center bg-gray-100 px-6 text-black dark:bg-gray-950 dark:text-white">
       <div className="mx-auto w-full max-w-7xl">
+
         <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em]">
           New Collection
         </p>
@@ -12,7 +13,7 @@ function Hero() {
           Style that speaks for you.
         </h1>
 
-        <p className="mt-6 max-w-xl text-lg text-gray-600">
+        <p className="mt-6 max-w-xl text-lg text-gray-600 dark:text-gray-300">
           Discover modern essentials designed for everyday
           confidence and effortless style.
         </p>
@@ -22,6 +23,7 @@ function Hero() {
             Shop Now
           </Button>
         </div>
+
       </div>
     </section>
   )

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { useSearchParams } from "react-router-dom"
 import ProductCard from "../components/ui/ProductCard"
 import products from "../data/products"
@@ -7,7 +7,44 @@ function SearchResults() {
   const [searchParams] = useSearchParams()
   const [sortBy, setSortBy] = useState("default")
 
+  // Recently Searched Products
+  const [recentSearches, setRecentSearches] = useState([])
+
   const query = searchParams.get("q") || ""
+
+  // Recently Searched Products
+  useEffect(() => {
+    const searchTerm = query.toLowerCase().trim()
+
+    if (!searchTerm) {
+      return
+    }
+
+    const savedSearches =
+      JSON.parse(localStorage.getItem("recentSearches")) || []
+
+    const updatedSearches = [
+      searchTerm,
+      ...savedSearches.filter(
+        (item) => item !== searchTerm
+      ),
+    ].slice(0, 5)
+
+    localStorage.setItem(
+      "recentSearches",
+      JSON.stringify(updatedSearches)
+    )
+
+    setRecentSearches(updatedSearches)
+  }, [query])
+
+  // Load Recently Searched Products
+  useEffect(() => {
+    const savedSearches =
+      JSON.parse(localStorage.getItem("recentSearches")) || []
+
+    setRecentSearches(savedSearches)
+  }, [])
 
   const searchResults = useMemo(() => {
     const searchTerm = query.toLowerCase().trim()
@@ -54,6 +91,26 @@ function SearchResults() {
           {searchResults.length} product
           {searchResults.length !== 1 ? "s" : ""} found
         </p>
+
+        {/* Recently Searched Products */}
+        {recentSearches.length > 0 && (
+          <div className="mt-6">
+            <p className="mb-3 text-sm font-medium">
+              Recently searched
+            </p>
+
+            <div className="flex flex-wrap gap-2">
+              {recentSearches.map((search) => (
+                <span
+                  key={search}
+                  className="rounded-full border border-gray-300 px-3 py-1 text-sm text-gray-600"
+                >
+                  {search}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Sorting */}
         <div className="mt-6 flex items-center justify-between">
@@ -105,3 +162,4 @@ function SearchResults() {
 }
 
 export default SearchResults
+
