@@ -1,26 +1,40 @@
 import Button from "./ui/Button"
+import promoImage from "../assets/images/promo-fashion.jpg"
 
 function PromoBanner() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-20 lg:px-8">
-      <div className="bg-black px-8 py-16 text-center text-white md:px-16">
-        <p className="text-sm uppercase tracking-widest text-gray-400">
-          Limited Offer
-        </p>
+      <div
+        className="relative overflow-hidden rounded-2xl bg-cover bg-[center_39%] px-8 py-16 text-center text-[#F8F3EC] shadow-sm md:px-16"
+        style={{ backgroundImage: `url(${promoImage})` }}
+      >
 
-        <h2 className="mt-4 text-4xl font-bold md:text-5xl">
-          Up to 30% Off
-        </h2>
+        {/* Background Overlay */}
+        <div className="absolute inset-0 bg-black/50" />
 
-        <p className="mx-auto mt-4 max-w-lg text-gray-400">
-          Refresh your wardrobe with our latest collection.
-        </p>
+        {/* Content */}
+        <div className="relative z-10">
 
-        <div className="mt-8">
-          <Button variant="light">
-            Explore Collection
-          </Button>
+          <p className="text-sm uppercase tracking-[0.25em] text-[#E5CDB7]">
+            Limited Offer
+          </p>
+
+          <h2 className="mt-4 text-4xl font-bold md:text-5xl">
+            Up to 30% Off
+          </h2>
+
+          <p className="mx-auto mt-4 max-w-lg text-[#E5DCD3]">
+            Refresh your wardrobe with our latest collection.
+          </p>
+
+          <div className="mt-8">
+            <Button variant="light">
+              Explore Collection
+            </Button>
+          </div>
+
         </div>
+
       </div>
     </section>
   )

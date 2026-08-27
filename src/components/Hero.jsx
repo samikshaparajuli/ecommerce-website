@@ -1,11 +1,19 @@
 import Button from "./ui/Button"
+import heroImage from "../assets/images/hero-fashion.jpg"
 
 function Hero() {
   return (
-    <section className="flex min-h-[70vh] items-center bg-gray-100 px-6 text-black dark:bg-gray-950 dark:text-white">
-      <div className="mx-auto w-full max-w-7xl">
+    <section
+      className="relative flex min-h-[70vh] items-center bg-cover bg-center px-6 text-white"
+      style={{ backgroundImage: `url(${heroImage})` }}
+    >
+      {/* Background Overlay */}
+      <div className="absolute inset-0 bg-black/45" />
 
-        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em]">
+      {/* Hero Content */}
+      <div className="relative mx-auto w-full max-w-7xl">
+
+        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-[#E5CDB7]">
           New Collection
         </p>
 
@@ -13,7 +21,7 @@ function Hero() {
           Style that speaks for you.
         </h1>
 
-        <p className="mt-6 max-w-xl text-lg text-gray-600 dark:text-gray-300">
+        <p className="mt-6 max-w-xl text-lg text-white/80">
           Discover modern essentials designed for everyday
           confidence and effortless style.
         </p>

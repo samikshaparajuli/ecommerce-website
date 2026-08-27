@@ -5,7 +5,7 @@ import PromoBanner from "../components/PromoBanner"
 
 function Home() {
   return (
-    <main>
+    <main className="bg-[#EDE5DA] dark:bg-[#1C1714]">
       <Hero />
       <CategorySection />
       <TrendingProducts />

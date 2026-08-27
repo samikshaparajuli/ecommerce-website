@@ -30,53 +30,56 @@ function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-200 bg-white text-black dark:border-gray-700 dark:bg-gray-900 dark:text-white">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 lg:px-8">
+    <header className="sticky top-0 z-50 w-full border-b border-[#DDD4CA] bg-[#FAF8F5] text-[#24201D] dark:border-[#3A312B] dark:bg-[#1C1714] dark:text-[#F5F1EB]">
+
+      <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-3 py-4 sm:px-4 lg:px-8">
 
         {/* Logo */}
         <Link
           to="/"
-          className="text-2xl font-bold tracking-widest"
+          className="shrink-0 text-lg font-bold tracking-widest transition hover:text-[#7A4B2A] sm:text-2xl dark:hover:text-[#C89B72]"
         >
           NOVAWEAR
         </Link>
 
         {/* Desktop Navigation */}
         <div className="hidden items-center gap-8 md:flex">
+
           <Link
             to="/"
-            className="text-sm font-medium transition hover:text-gray-500 dark:hover:text-gray-300"
+            className="text-sm font-medium transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
           >
             Home
           </Link>
 
           <Link
             to="/shop"
-            className="text-sm font-medium transition hover:text-gray-500 dark:hover:text-gray-300"
+            className="text-sm font-medium transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
           >
             Shop
           </Link>
 
           <Link
             to="/category/men"
-            className="text-sm font-medium transition hover:text-gray-500 dark:hover:text-gray-300"
+            className="text-sm font-medium transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
           >
             Men
           </Link>
 
           <Link
             to="/category/women"
-            className="text-sm font-medium transition hover:text-gray-500 dark:hover:text-gray-300"
+            className="text-sm font-medium transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
           >
             Women
           </Link>
 
           <Link
             to="/category/shoes"
-            className="text-sm font-medium transition hover:text-gray-500 dark:hover:text-gray-300"
+            className="text-sm font-medium transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
           >
             Shoes
           </Link>
+
         </div>
 
         {/* Desktop Search + Icons */}
@@ -88,63 +91,104 @@ function Navbar() {
             onSubmit={handleSearch}
           />
 
+          <Link
+            to="/login"
+            aria-label="Account"
+            className="transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
+          >
+            <User size={20} />
+          </Link>
+
+          <Link
+            to="/wishlist"
+            aria-label="Wishlist"
+            className="transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
+          >
+            <Heart size={20} />
+          </Link>
+
+          <Link
+            to="/cart"
+            aria-label="Shopping cart"
+            className="transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
+          >
+            <ShoppingBag size={20} />
+          </Link>
+
+          <DarkModeToggle />
+
+        </div>
+
+        {/* Mobile Search + Icons + Hamburger */}
+        <div className="ml-auto flex items-center gap-2 md:hidden">
+
+          {/* Search */}
+          <SearchBar
+            searchTerm={searchTerm}
+            setSearchTerm={setSearchTerm}
+            onSubmit={handleSearch}
+          />
+
           {/* Account */}
           <Link
             to="/login"
             aria-label="Account"
-            className="transition hover:text-gray-500 dark:hover:text-gray-300"
+            className="shrink-0 transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
           >
-            <User size={20} />
+            <User size={18} />
           </Link>
 
           {/* Wishlist */}
           <Link
             to="/wishlist"
             aria-label="Wishlist"
-            className="transition hover:text-gray-500 dark:hover:text-gray-300"
+            className="shrink-0 transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
           >
-            <Heart size={20} />
+            <Heart size={18} />
           </Link>
 
           {/* Cart */}
           <Link
             to="/cart"
             aria-label="Shopping cart"
-            className="transition hover:text-gray-500 dark:hover:text-gray-300"
+            className="shrink-0 transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
           >
-            <ShoppingBag size={20} />
+            <ShoppingBag size={18} />
           </Link>
 
           {/* Dark Mode */}
-          <DarkModeToggle />
+          <div className="shrink-0">
+            <DarkModeToggle />
+          </div>
+
+          {/* Hamburger / Close */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className="shrink-0 p-1 transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
+          >
+            {menuOpen ? (
+              <X size={23} />
+            ) : (
+              <Menu size={23} />
+            )}
+          </button>
 
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="transition hover:text-gray-500 dark:hover:text-gray-300 md:hidden"
-          aria-label="Toggle menu"
-        >
-          {menuOpen ? (
-            <X size={24} />
-          ) : (
-            <Menu size={24} />
-          )}
-        </button>
       </nav>
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="border-t border-gray-200 bg-white px-4 py-5 text-black dark:border-gray-700 dark:bg-gray-900 dark:text-white md:hidden">
+        <div className="border-t border-[#DDD4CA] bg-[#FAF8F5] px-5 py-6 text-[#24201D] dark:border-[#3A312B] dark:bg-[#1C1714] dark:text-[#F5F1EB] md:hidden">
 
           <div className="flex flex-col gap-5">
 
-            {/* Mobile Navigation Links */}
             <Link
               to="/"
               onClick={() => setMenuOpen(false)}
-              className="transition hover:text-gray-500 dark:hover:text-gray-300"
+              className="text-base font-medium transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
             >
               Home
             </Link>
@@ -152,7 +196,7 @@ function Navbar() {
             <Link
               to="/shop"
               onClick={() => setMenuOpen(false)}
-              className="transition hover:text-gray-500 dark:hover:text-gray-300"
+              className="text-base font-medium transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
             >
               Shop
             </Link>
@@ -160,7 +204,7 @@ function Navbar() {
             <Link
               to="/category/men"
               onClick={() => setMenuOpen(false)}
-              className="transition hover:text-gray-500 dark:hover:text-gray-300"
+              className="text-base font-medium transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
             >
               Men
             </Link>
@@ -168,7 +212,7 @@ function Navbar() {
             <Link
               to="/category/women"
               onClick={() => setMenuOpen(false)}
-              className="transition hover:text-gray-500 dark:hover:text-gray-300"
+              className="text-base font-medium transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
             >
               Women
             </Link>
@@ -176,57 +220,16 @@ function Navbar() {
             <Link
               to="/category/shoes"
               onClick={() => setMenuOpen(false)}
-              className="transition hover:text-gray-500 dark:hover:text-gray-300"
+              className="text-base font-medium transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
             >
               Shoes
             </Link>
 
-            {/* Mobile Search */}
-            <div className="border-t border-gray-200 py-3 dark:border-gray-700">
-              <SearchBar
-                searchTerm={searchTerm}
-                setSearchTerm={setSearchTerm}
-                onSubmit={handleSearch}
-              />
-            </div>
-
-            {/* Mobile Icons */}
-            <div className="flex items-center gap-5 border-t border-gray-200 pt-5 dark:border-gray-700">
-
-              <Link
-                to="/login"
-                aria-label="Account"
-                onClick={() => setMenuOpen(false)}
-                className="transition hover:text-gray-500 dark:hover:text-gray-300"
-              >
-                <User size={20} />
-              </Link>
-
-              <Link
-                to="/wishlist"
-                aria-label="Wishlist"
-                onClick={() => setMenuOpen(false)}
-                className="transition hover:text-gray-500 dark:hover:text-gray-300"
-              >
-                <Heart size={20} />
-              </Link>
-
-              <Link
-                to="/cart"
-                aria-label="Shopping cart"
-                onClick={() => setMenuOpen(false)}
-                className="transition hover:text-gray-500 dark:hover:text-gray-300"
-              >
-                <ShoppingBag size={20} />
-              </Link>
-
-              <DarkModeToggle />
-
-            </div>
-
           </div>
+
         </div>
       )}
+
     </header>
   )
 }
