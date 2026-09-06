@@ -17,11 +17,11 @@ function Hero() {
           New Collection
         </p>
 
-        <h1 className="max-w-3xl text-5xl font-bold leading-tight md:text-7xl">
+        <h1 className="max-w-3xl text-5xl font-bold leading-1- traking-tighter md:text-7xl">
           Style that speaks for you.
         </h1>
 
-        <p className="mt-6 max-w-xl text-lg text-white/80">
+        <p className="mt-6 max-w-xl text-lg font-extralight tracking-wide  text-gray-300">
           Discover modern essentials designed for everyday
           confidence and effortless style.
         </p>

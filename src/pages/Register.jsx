@@ -2,7 +2,7 @@ import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import FormInput from "../components/ui/FormInput"
 
-function Register() {
+function Register() { 
   const navigate = useNavigate()
 
   const [formData, setFormData] = useState({

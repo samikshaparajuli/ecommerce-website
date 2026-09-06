@@ -1,8 +1,10 @@
+
 import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
+import { X } from "lucide-react"
 import FormInput from "../components/ui/FormInput"
 
-function Login() {
+function Login({ onClose }) {
   const navigate = useNavigate()
 
   const [formData, setFormData] = useState({
@@ -41,69 +43,105 @@ function Login() {
 
     localStorage.setItem("isLoggedIn", "true")
 
+    if (onClose) {
+      onClose()
+    }
+
     navigate("/dashboard")
   }
 
+  const handleClose = () => {
+    if (onClose) {
+      onClose()
+    } else {
+      navigate("/")
+    }
+  }
+
   return (
-    <main className="mx-auto max-w-md px-4 py-16">
-      <div className="text-center">
-        <p className="text-sm uppercase tracking-widest text-gray-500">
-          Welcome Back
-        </p>
-
-        <h1 className="mt-2 text-3xl font-bold">
-          Login
-        </h1>
-      </div>
-
-      <form
-        onSubmit={handleSubmit}
-        className="mt-10 space-y-5"
+    <main
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 px-4 backdrop-blur-sm"
+      onClick={handleClose}
+    >
+      {/* Login Popup */}
+      <div
+        className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl dark:bg-[#1C1714] sm:p-8"
+        onClick={(e) => e.stopPropagation()}
       >
-        {error && (
-          <div className="border border-red-200 bg-red-50 p-3 text-sm text-red-600">
-            {error}
-          </div>
-        )}
-
-        <FormInput
-          label="Email"
-          name="email"
-          type="email"
-          value={formData.email}
-          onChange={handleChange}
-          placeholder="you@example.com"
-        />
-
-        <FormInput
-          label="Password"
-          name="password"
-          type="password"
-          value={formData.password}
-          onChange={handleChange}
-          placeholder="Enter your password"
-          minLength={6}
-        />
-
+        {/* Close Button */}
         <button
-          type="submit"
-          className="w-full bg-black py-3 text-sm font-semibold text-white transition hover:bg-gray-800"
+          type="button"
+          onClick={handleClose}
+          className="absolute right-4 top-4 rounded-full p-2 text-gray-500 transition hover:bg-gray-100 hover:text-black dark:hover:bg-gray-800 dark:hover:text-white"
+          aria-label="Close login"
         >
-          Login
+          <X size={22} />
         </button>
-      </form>
 
-      <p className="mt-6 text-center text-sm text-gray-500">
-        Don't have an account?{" "}
-        <Link
-          to="/register"
-          className="font-semibold text-black hover:underline"
+        {/* Heading */}
+        <div className="pr-8 text-center">
+          <p className="text-sm uppercase tracking-widest text-gray-500 dark:text-gray-400">
+            Welcome Back
+          </p>
+
+          <h1 className="mt-2 text-3xl font-bold text-[#24201D] dark:text-white">
+            Login
+          </h1>
+        </div>
+
+        {/* Login Form */}
+        <form
+          onSubmit={handleSubmit}
+          className="mt-8 space-y-5"
         >
-          Create one
-        </Link>
-      </p>
+          {error && (
+            <div className="border border-red-200 bg-red-50 p-3 text-sm text-red-600">
+              {error}
+            </div>
+          )}
+
+          <FormInput
+            label="Email"
+            name="email"
+            type="email"
+            value={formData.email}
+            onChange={handleChange}
+            placeholder="you@example.com"
+          />
+
+          <FormInput
+            label="Password"
+            name="password"
+            type="password"
+            value={formData.password}
+            onChange={handleChange}
+            placeholder="Enter your password"
+            minLength={6}
+          />
+
+          <button
+            type="submit"
+            className="w-full rounded-lg bg-[#5F4634] py-3 text-sm font-semibold text-white transition hover:bg-[#7A5A43]"
+          >
+            Login
+          </button>
+        </form>
+
+        {/* Register */}
+        <p className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
+          Don't have an account?{" "}
+          <Link
+            to="/register"
+            onClick={onClose}
+            className="font-semibold text-[#5F4634] hover:underline dark:text-[#C89B72]"
+          >
+            Create one
+          </Link>
+        </p>
+      </div>
     </main>
   )
 }
 
 export default Login
+

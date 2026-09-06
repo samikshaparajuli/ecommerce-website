@@ -104,7 +104,7 @@ function SearchResults() {
                 <span
                   key={search}
                   className="rounded-full border border-gray-300 px-3 py-1 text-sm text-gray-600"
-                >
+                > 
                   {search}
                 </span>
               ))}
