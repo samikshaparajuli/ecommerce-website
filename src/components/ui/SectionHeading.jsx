@@ -1,4 +1,4 @@
-function SectionHeading({ eyebrow, title, description }) {
+const SectionHeading = ({ eyebrow, title, description }) => {
   return (
     <div className="mb-10">
       {eyebrow && (

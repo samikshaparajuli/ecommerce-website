@@ -2,7 +2,7 @@ import products from "../data/products"
 import ProductCard from "./ui/ProductCard"
 import SectionHeading from "./ui/SectionHeading"
 
-function TrendingProducts() {
+const TrendingProducts = () => {
   const trendingProducts = products.slice(0, 4)
 
   return (
@@ -28,3 +28,4 @@ function TrendingProducts() {
 }
 
 export default TrendingProducts
+

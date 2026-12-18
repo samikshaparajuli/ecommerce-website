@@ -1,7 +1,8 @@
 import Button from "./ui/Button"
 import heroImage from "../assets/images/hero-fashion.jpg"
+import { Link } from "react-router-dom"
 
-function Hero() {
+const Hero = () => {
   return (
     <section
       className="relative flex min-h-[70vh] items-center bg-cover bg-center px-6 text-white"
@@ -26,14 +27,25 @@ function Hero() {
           confidence and effortless style.
         </p>
 
-        <div className="mt-8">
+        {/* <div className="mt-8">
           <Button>
             Shop Now
           </Button>
-        </div>
-
+        </div> */}
+        
+        <div className="mt-8">
+          <Button>
+        <Link
+        to="/shop"
+        >
+         Shop Now
+      </Link>
+          </Button>
+      </div>
       </div>
     </section>
+  
+    
   )
 }
 

@@ -1,11 +1,11 @@
 import Button from "./ui/Button"
 import promoImage from "../assets/images/promo-fashion.jpg"
 
-function PromoBanner() {
+const PromoBanner = () => {
   return (
     <section className="mx-auto max-w-7xl px-4 py-20 lg:px-8">
       <div
-        className="relative overflow-hidden rounded-2xl bg-cover bg-[center_39%] px-8 py-16 text-center text-[#F8F3EC] shadow-sm md:px-16"
+        className="relative overflow-hidden rounded-2xl bg-cover dark:bg-black dark:text-white bg-[center_39%] px-8 py-16 text-center text-[#F8F3EC] shadow-sm md:px-16"
         style={{ backgroundImage: `url(${promoImage})` }}
       >
 

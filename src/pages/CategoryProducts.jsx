@@ -3,8 +3,8 @@ import products from "../data/products"
 import ProductCard from "../components/ui/ProductCard"
 import SectionHeading from "../components/ui/SectionHeading"
 
-function CategoryProducts() {
-  const { categoryName } = useParams()
+const CategoryProducts = () => {
+  const { categoryName } = useParams ()
 
   const formattedCategory =
     categoryName.charAt(0).toUpperCase() +

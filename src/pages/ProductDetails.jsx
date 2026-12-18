@@ -5,7 +5,7 @@ import products from "../data/products"
 import Button from "../components/ui/Button"
 import ProductCard from "../components/ui/ProductCard"
 
-function ProductDetails() {
+const ProductDetails = () => {
   const { id } = useParams()
 
   const product = products.find(
@@ -13,7 +13,7 @@ function ProductDetails() {
   )
 
   const [quantity, setQuantity] = useState(1)
-
+  
   // Image Gallery
   const [selectedImage, setSelectedImage] = useState(
     product?.image || ""

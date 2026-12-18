@@ -2,11 +2,11 @@ import { Search } from "lucide-react"
 import products from "../../data/products"
 import { Link } from "react-router-dom"
 
-function SearchBar({
+const SearchBar = ({
   searchTerm,
   setSearchTerm,
   onSubmit,
-}) {
+}) => {
   const suggestions =
     searchTerm.trim().length > 0
       ? products

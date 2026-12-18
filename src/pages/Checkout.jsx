@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 
-function Checkout() {
+const Checkout = () => {
   const navigate = useNavigate()
 
   const [cart] = useState(

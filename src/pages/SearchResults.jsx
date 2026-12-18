@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom"
 import ProductCard from "../components/ui/ProductCard"
 import products from "../data/products"
 
-function SearchResults() {
+const SearchResults = () => {
   const [searchParams] = useSearchParams()
   const [sortBy, setSortBy] = useState("default")
 

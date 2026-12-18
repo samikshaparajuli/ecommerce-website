@@ -1,11 +1,10 @@
-import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { Heart, ShoppingCart } from "lucide-react"
 
-function ProductCard({ product }) {
+const ProductCard = ({ product }) => {
   const navigate = useNavigate()
 
-  const addToCart = (e) => {
+  const addToCart = (e) => {  {}
     e.preventDefault()
     e.stopPropagation()
 
@@ -58,6 +57,7 @@ function ProductCard({ product }) {
 
     if (alreadyExists) {
       return
+
     }
 
     const updatedWishlist = [
@@ -69,7 +69,7 @@ function ProductCard({ product }) {
       "wishlist",
       JSON.stringify(updatedWishlist)
     )
-
+    
     navigate("/wishlist")
   }
 
@@ -84,6 +84,7 @@ function ProductCard({ product }) {
         aria-label="Add to wishlist"
       >
         <Heart size={18} />
+    
       </button>
 
       {/* Product Image */}
@@ -133,3 +134,7 @@ function ProductCard({ product }) {
 }
 
 export default ProductCard
+
+
+
+

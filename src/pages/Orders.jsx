@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 
-function Orders() {
+const Orders = () => {
   const savedOrders = localStorage.getItem("orders")
 
   console.log("SAVED ORDERS:", savedOrders)

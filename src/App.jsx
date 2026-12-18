@@ -41,10 +41,9 @@ function App() {
           <Route path="/wishlist" element={<ProtectedRoute><Wishlist /> </ProtectedRoute>} />
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /> </ProtectedRoute>} />
           <Route path="/orders" element={<ProtectedRoute><Orders /> </ProtectedRoute>} />
-
+            
          {/* 404 */}
           <Route path="*" element={<NotFound />} />
-
         </Routes>
       </MainLayout>
     </BrowserRouter>

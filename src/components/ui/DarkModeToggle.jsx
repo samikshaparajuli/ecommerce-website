@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { Moon, Sun } from "lucide-react"
 
-function DarkModeToggle() {
+const DarkModeToggle = () => {
   const [darkMode, setDarkMode] = useState(
     localStorage.getItem("darkMode") === "true"
   )

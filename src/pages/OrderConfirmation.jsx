@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 import { CheckCircle } from "lucide-react"
 
-function OrderConfirmation() {
+const OrderConfirmation = () => {
   const order = JSON.parse(localStorage.getItem("lastOrder"))
 
   if (!order) {
@@ -91,7 +91,7 @@ function OrderConfirmation() {
           Delivery Information
         </h2>
 
-        <div className="mt-4 space-y-2 text-sm text-gray-600">
+        {/* <div className="mt-4 space-y-2 text-sm text-gray-600">
           <p>
             <strong>Name:</strong> {order.customer.name}
           </p>
@@ -115,7 +115,21 @@ function OrderConfirmation() {
           <p>
             <strong>Payment:</strong> {order.customer.payment}
           </p>
-        </div>
+        </div> */}
+        <div className="mt-4 space-y-2 text-sm text-gray-600">
+      {[
+       ["Name", order.customer.name],
+       ["Email", order.customer.email],
+       ["Phone", order.customer.phone],
+       ["Address", order.customer.address],
+       ["City", order.customer.city],
+       ["Payment", order.customer.payment],
+        ].map(([label, value]) => (
+       <p key={label}>
+       <strong>{label}:</strong> {value}
+      </p>
+     ))}
+  </div>
       </div>
 
       <div className="mt-8 text-center">
@@ -131,3 +145,4 @@ function OrderConfirmation() {
 }
 
 export default OrderConfirmation
+

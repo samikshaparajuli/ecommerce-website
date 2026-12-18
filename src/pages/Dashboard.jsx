@@ -1,9 +1,9 @@
 import { Link, useNavigate } from "react-router-dom"
 
-function Dashboard() {
+const Dashboard = () => {
   const navigate = useNavigate()
 
-  const user =
+  const user = 
     JSON.parse(localStorage.getItem("user")) || {}
 
   const handleLogout = () => {

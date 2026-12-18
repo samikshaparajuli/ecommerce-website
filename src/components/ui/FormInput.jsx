@@ -1,4 +1,4 @@
-function FormInput({
+const FormInput = ({
   label,
   name,
   type = "text",
@@ -7,7 +7,7 @@ function FormInput({
   placeholder,
   required = true,
   minLength,
-}) {
+}) => {
   return (
     <div>
       <label className="text-sm font-medium">

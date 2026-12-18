@@ -1,10 +1,9 @@
-
 import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { X } from "lucide-react"
 import FormInput from "../components/ui/FormInput"
 
-function Login({ onClose }) {
+const Login = ({ onClose }) => {
   const navigate = useNavigate()
 
   const [formData, setFormData] = useState({

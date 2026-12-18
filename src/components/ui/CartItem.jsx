@@ -1,11 +1,11 @@
 import { Minus, Plus, Trash2 } from "lucide-react"
 
-function CartItem({
+const CartItem = ({
   item,
   onIncrease,
   onDecrease,
   onRemove,
-}) {
+}) => {
   return (
     <div className="flex gap-4 border-b pb-6">
       {/* Product Image */}

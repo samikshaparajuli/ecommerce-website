@@ -1,7 +1,34 @@
 import { Link } from "react-router-dom"
 import { Mail } from "lucide-react"
 
-function Footer() {
+const Footer = () => {
+  const FooterItems =[
+    { name: "Home", path: "/" },
+    { name: "Shop", path: "/shop" },
+    { name: "Men", path: "/category/men" },
+    { name: "Women", path: "/category/women" },
+    { name: "Shoes", path: "/category/shoes" },
+  ]
+
+  const FooterAccItems =[
+    { name: "Login", path: "/login" },
+    { name: "Register", path: "/register" },
+    { name: "My Account", path: "/dashboard" },
+    { name: "Wishlist", path: "/wishlist" },
+    { name: "Orders", path: "/orders" },
+  ]
+
+  const socialLinks = [
+  { name: "Instagram", href: "#", icon: "IG" },
+  { name: "Facebook", href: "#", icon: "f" },
+  { name: "Twitter", href: "#", icon: "𝕏" },
+  {
+    name: "Email",
+    href: "mailto:hello@novawear.com",
+    icon: <Mail size={19} />,
+  },
+];
+
   return (
     <footer className="bg-[#3F3025] text-[#F5F1EB]">
 
@@ -24,7 +51,7 @@ function Footer() {
             </p>
 
             {/* Social Links */}
-            <div className="mt-6 flex gap-5">
+            {/* <div className="mt-6 flex gap-5">
 
               <a
                 href="#"
@@ -59,8 +86,21 @@ function Footer() {
               </a>
 
             </div>
-          </div>
+          </div> */}
 
+          <div className="mt-6 flex gap-5">
+           {socialLinks.map((social) => (
+          <a
+           key={social.name}
+           href={social.href}
+           aria-label={social.name}
+           className="text-sm font-bold transition duration-300 hover:-translate-y-1 hover:text-[#E5CDB7]"
+           >
+            {social.icon}
+        </a>
+      ))}
+    </div>
+</div>
           {/* Shop */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-[#E5CDB7]">
@@ -69,7 +109,7 @@ function Footer() {
 
             <div className="mt-5 flex flex-col gap-3 text-sm text-[#D2C5BA]">
 
-              <Link
+              {/* <Link
                 to="/shop"
                 className="transition duration-300 hover:translate-x-1 hover:text-white"
               >
@@ -95,8 +135,17 @@ function Footer() {
                 className="transition duration-300 hover:translate-x-1 hover:text-white"
               >
                 Shoes
-              </Link>
+              </Link> */}
 
+            {FooterItems.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                className="text-sm font-medium transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
+              >
+                {item.name}
+              </Link>
+            ))}
             </div>
           </div>
 
@@ -108,7 +157,7 @@ function Footer() {
 
             <div className="mt-5 flex flex-col gap-3 text-sm text-[#D2C5BA]">
 
-              <Link
+              {/* <Link
                 to="/login"
                 className="transition duration-300 hover:translate-x-1 hover:text-white"
               >
@@ -141,8 +190,17 @@ function Footer() {
                 className="transition duration-300 hover:translate-x-1 hover:text-white"
               >
                 Orders
-              </Link>
+              </Link> */}
 
+                  {FooterAccItems.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                className="text-sm font-medium transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
+              >
+                {item.name}
+              </Link>
+            ))}
             </div>
           </div>
 
@@ -184,7 +242,7 @@ function Footer() {
 
       </div>
 
-    </footer>
+         </footer>
   )
 }
 

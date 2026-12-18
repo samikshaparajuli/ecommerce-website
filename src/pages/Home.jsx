@@ -3,7 +3,7 @@ import CategorySection from "../components/CategorySection"
 import TrendingProducts from "../components/TrendingProducts"
 import PromoBanner from "../components/PromoBanner"
 
-function Home() {
+const Home = () => {
   return (
     <main className="bg-[#EDE5DA] dark:bg-[#1C1714]">
       <Hero />

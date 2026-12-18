@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 
-function CategoryCard({ name, image, link }) {
+const CategoryCard = ({ name, image, link }) => {
   return (
     <Link
       to={link}

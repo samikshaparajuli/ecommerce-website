@@ -2,7 +2,7 @@ import SectionHeading from "./ui/SectionHeading"
 import CategoryCard from "./ui/CategoryCard"
 import categories from "../data/categories"
 
-function CategorySection() {
+const CategorySection = () => {
   return (
     <section className="bg-[#F7F3ED] px-4 py-20 text-[#24201D] dark:bg-[#211C18] dark:text-[#F5F1EB]">
       <div className="mx-auto max-w-7xl lg:px-8">

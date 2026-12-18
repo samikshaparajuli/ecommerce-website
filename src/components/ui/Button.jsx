@@ -1,4 +1,4 @@
-function Button({ children, variant = "dark", className = "", ...props }) {
+const Button = ({ children, variant = "dark", className = "", ...props }) => {
   const styles = {
     dark: "bg-black text-white hover:bg-gray-800 rounded-md  uppercase",
     light: "bg-white text-black hover:bg-gray-200",
