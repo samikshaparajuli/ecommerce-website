@@ -23,7 +23,7 @@ const SearchBar = ({
 
       <form
         onSubmit={onSubmit}
-        className="flex w-full items-center border-b border-gray-300"
+        className="flex w-full items-center border-b border-border"
       >
         <input
           type="text"
@@ -44,14 +44,14 @@ const SearchBar = ({
 
       {/* Search Suggestions */}
       {suggestions.length > 0 && (
-        <div className="absolute left-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-lg bg-white shadow-lg dark:bg-gray-900">
+        <div className="absolute left-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-lg bg-white border border-border shadow-lg dark:bg-gray-900 dark:border-gray-700">
 
           {suggestions.map((product) => (
             <Link
               key={product.id}
               to={`/product/${product.id}`}
               onClick={() => setSearchTerm("")}
-              className="block border-b border-gray-100 px-4 py-3 text-sm transition last:border-b-0 hover:bg-gray-100 dark:border-gray-800 dark:hover:bg-gray-800"
+              className="block border-b border-border px-4 py-3 text-sm transition last:border-b-0 hover:bg-accent dark:border-gray-700 dark:hover:bg-primary-dark"
             >
               <p className="font-medium text-gray-900 dark:text-white">
                 {product.name}

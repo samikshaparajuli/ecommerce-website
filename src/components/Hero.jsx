@@ -14,15 +14,15 @@ const Hero = () => {
       {/* Hero Content */}
       <div className="relative mx-auto w-full max-w-7xl">
 
-        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-[#E5CDB7]">
+        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-accent">
           New Collection
         </p>
 
-        <h1 className="max-w-3xl text-5xl font-bold leading-1- traking-tighter md:text-7xl">
+        <h1 className="max-w-3xl text-3xl sm:text-5xl md:text-7xl font-bold leading-tight tracking-tight">
           Style that speaks for you.
         </h1>
 
-        <p className="mt-6 max-w-xl text-lg font-extralight tracking-wide  text-gray-300">
+        <p className="mt-6 max-w-xl text-lg font-light tracking-wide text-accent">
           Discover modern essentials designed for everyday
           confidence and effortless style.
         </p>

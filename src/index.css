@@ -1,5 +1,25 @@
-@import "tailwindcss";
+
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@import "tailwindcss";
+
+/* Enable dark mode via .dark class (used by DarkModeToggle) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #7A4B2A;
+  --color-primary-dark: #5F4634;
+  --color-accent: #E5CDB7;
+  --color-bg-light: #FAF8F5;
+  --color-bg-dark: #1C1714;
+  --color-text: #24201D;
+  --color-text-dark: #F5F1EB;
+  --color-border: #DDD4CA;
+  --color-border-dark: #3A312B;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
 
 * {
   box-sizing: border-box;
@@ -13,14 +33,9 @@ body {
   margin: 0;
   font-family: "Poppins", sans-serif;
   overflow-x: hidden;
-}
-
-html.dark {
-  background-color: #111827;
-
+  @apply bg-[var(--color-bg-light)] text-[var(--color-text)];
 }
 
 html.dark body {
-  background-color: #111827;
-  color: white;   
+  @apply bg-[var(--color-bg-dark)] text-[var(--color-text-dark)];
 }

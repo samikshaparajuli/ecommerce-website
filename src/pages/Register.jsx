@@ -109,7 +109,7 @@ const Register = () => {
 
         <button
           type="submit"
-          className="w-full bg-black py-3 text-sm font-semibold text-white transition hover:bg-gray-800"
+          className="w-full bg-primary rounded-lg py-3 text-sm font-semibold text-white transition hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
         >
           Create Account
         </button>
@@ -119,7 +119,7 @@ const Register = () => {
         Already have an account?{" "}
         <Link
           to="/login"
-          className="font-semibold text-black hover:underline"
+          className="font-semibold text-primary hover:underline dark:text-accent"
         >
           Login
         </Link>

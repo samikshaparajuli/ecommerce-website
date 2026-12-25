@@ -380,7 +380,7 @@ const Navbar = () => {
           {/* Logo */}
           <Link
             to="/"
-            className="shrink-0 text-lg font-bold tracking-widest transition hover:text-[#7A4B2A] sm:text-2xl dark:hover:text-[#C89B72]"
+            className="shrink-0 text-lg font-bold tracking-widest transition hover:text-primary sm:text-2xl dark:hover:text-accent"
           >
             NOVAWEAR
           </Link>
@@ -391,7 +391,7 @@ const Navbar = () => {
               <Link
                 key={item.path}
                 to={item.path}
-                className="text-sm font-medium transition hover:text-[#7A4B2A] dark:hover:text-[#C89B72]"
+                className="text-sm font-medium transition hover:text-primary dark:hover:text-accent"
               >
                 {item.name}
               </Link>

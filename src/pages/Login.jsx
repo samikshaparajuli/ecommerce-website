@@ -120,7 +120,7 @@ const Login = ({ onClose }) => {
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-[#5F4634] py-3 text-sm font-semibold text-white transition hover:bg-[#7A5A43]"
+            className="w-full rounded-lg bg-primary py-3 text-sm font-semibold text-white transition hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
           >
             Login
           </button>
@@ -132,7 +132,7 @@ const Login = ({ onClose }) => {
           <Link
             to="/register"
             onClick={onClose}
-            className="font-semibold text-[#5F4634] hover:underline dark:text-[#C89B72]"
+            className="font-semibold text-primary hover:underline dark:text-accent"
           >
             Create one
           </Link>

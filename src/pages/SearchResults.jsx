@@ -1,51 +1,38 @@
+
 import { useEffect, useMemo, useState } from "react"
 import { useSearchParams } from "react-router-dom"
 import ProductCard from "../components/ui/ProductCard"
 import products from "../data/products"
 
-const SearchResults = () => {
-  const [searchParams] = useSearchParams()
+const SearchResultsContent = ({ query }) => {
   const [sortBy, setSortBy] = useState("default")
 
-  // Recently Searched Products
-  const [recentSearches, setRecentSearches] = useState([])
-
-  const query = searchParams.get("q") || ""
-
-  // Recently Searched Products
-  useEffect(() => {
+  // Load recent searches and include the current search
+  const [recentSearches] = useState(() => {
     const searchTerm = query.toLowerCase().trim()
 
+    const savedSearches =
+      JSON.parse(localStorage.getItem("recentSearches")) || []
+
     if (!searchTerm) {
-      return
+      return savedSearches
     }
 
-    const savedSearches =
-      JSON.parse(localStorage.getItem("recentSearches")) || []
-
-    const updatedSearches = [
+    return [
       searchTerm,
-      ...savedSearches.filter(
-        (item) => item !== searchTerm
-      ),
+      ...savedSearches.filter((item) => item !== searchTerm),
     ].slice(0, 5)
+  })
 
+  // Save recent searches to LocalStorage
+  useEffect(() => {
     localStorage.setItem(
       "recentSearches",
-      JSON.stringify(updatedSearches)
+      JSON.stringify(recentSearches)
     )
+  }, [recentSearches])
 
-    setRecentSearches(updatedSearches)
-  }, [query])
-
-  // Load Recently Searched Products
-  useEffect(() => {
-    const savedSearches =
-      JSON.parse(localStorage.getItem("recentSearches")) || []
-
-    setRecentSearches(savedSearches)
-  }, [])
-
+  // Filter and sort products
   const searchResults = useMemo(() => {
     const searchTerm = query.toLowerCase().trim()
 
@@ -104,7 +91,7 @@ const SearchResults = () => {
                 <span
                   key={search}
                   className="rounded-full border border-gray-300 px-3 py-1 text-sm text-gray-600"
-                > 
+                >
                   {search}
                 </span>
               ))}
@@ -161,5 +148,12 @@ const SearchResults = () => {
   )
 }
 
-export default SearchResults
+// Read the search query from the URL
+const SearchResults = () => {
+  const [searchParams] = useSearchParams()
+  const query = searchParams.get("q") || ""
 
+  return <SearchResultsContent key={query} query={query} />
+}
+
+export default SearchResults
