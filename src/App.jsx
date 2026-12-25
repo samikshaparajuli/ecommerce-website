@@ -13,7 +13,7 @@ import Register from "./pages/Register"
 import Dashboard from "./pages/Dashboard"
 import Orders from "./pages/Orders"
 import ProtectedRoute from "./components/ProtectedRoute"
-import MainLayout from "./Layout/Mainlayout"
+import MainLayout from "./layout/MainLayout";
 import ScrollToTop from "./components/ScrollToTop"
 import NotFound from "./pages/NotFound"
 
